@@ -216,7 +216,7 @@ h2.sec{font-size:15px;margin:14px 2px 8px;color:var(--ink)}
     </div>
     <div class="note">
       <h3>القرآن والأذكار</h3>
-      <p>أذكار الصباح بعد الفجر وأذكار المساء بعد العصر — ثابتين كل يوم. الورد ٤ صفحات: ٢ بعد الفجر و٢ بعد التراويح. لو عايز تختم في رمضان: جزء في اليوم (حوالي ساعة).</p>
+      <p>أذكار الصباح بعد الفجر وأذكار المساء بعد المغرب — ثابتين كل يوم. الورد ٤ صفحات: ٢ بعد الفجر و٢ بعد التراويح. لو عايز تختم في رمضان: جزء في اليوم (حوالي ساعة).</p>
     </div>
     <div class="note">
       <h3>المية والسحور</h3>
@@ -313,14 +313,14 @@ var WORKDAY = [
  {id:"w09", t:["dhuhr",0],  dur:15,  cat:"worship", title:"الظهر",               detail:"لو متاح تصليها في الشغل."},
  {id:"w10", t:["fixed",870],dur:30,  cat:"move",    title:"رجوع البيت",          detail:""},
  {id:"w11", t:["asr",0],    dur:20,  cat:"worship", title:"العصر",               detail:""},
- {id:"w12", t:["asr",20],   dur:10,  cat:"worship", title:"أذكار المساء",        detail:"بعد العصر على طول — ثابتة كل يوم."},
  {id:"w13", t:["asr",30],   dur:80,  cat:"rest",    title:"قيلولة",              detail:"ساعة وثلث بالكتير — أكتر من كده بيقلب الليل."},
  {id:"w14", t:["maghrib",-37],dur:35,cat:"food",    title:"تجهيز الفطار",        detail:"خلّي نيللي وجميلة يساعدوا في السفرة."},
  {id:"w15", t:["maghrib",0],dur:20,  cat:"worship", title:"المغرب — الفطار",     detail:"تمر ومية الأول، صلاة، بعدين الأكل."},
- {id:"w16", t:["maghrib",22],dur:50, cat:"food",    title:"فطار العيلة",         detail:"شوربة + بروتين + خضار. من غير تقل عشان التراويح."},
- {id:"w17", t:["maghrib",72],dur:20, cat:"worship", title:"العشاء والاستعداد",   detail:""},
- {id:"w18", t:["maghrib",92],dur:70, cat:"worship", title:"التراويح",            detail:"في المسجد لو تقدر — أحسن للتركيز من البيت."},
- {id:"w19", t:["maghrib",162],dur:55,cat:"family",  title:"وقت نيللي وجميلة",    detail:"حكاية ونومهم. الوقت ده ثابت ومش بيتنازل عنه."},
+ {id:"w15b",t:["maghrib",20],dur:10, cat:"worship", title:"أذكار المساء",        detail:"بعد المغرب — ثابتة كل يوم."},
+ {id:"w16", t:["maghrib",30],dur:40, cat:"food",    title:"فطار العيلة",         detail:"شوربة + بروتين + خضار. من غير تقل عشان التراويح."},
+ {id:"w17", t:["maghrib",70],dur:20, cat:"worship", title:"العشاء والاستعداد",   detail:""},
+ {id:"w18", t:["maghrib",90],dur:70, cat:"worship", title:"التراويح",            detail:"في المسجد لو تقدر — أحسن للتركيز من البيت."},
+ {id:"w19", t:["maghrib",160],dur:55,cat:"family",  title:"وقت نيللي وجميلة",    detail:"حكاية ونومهم. الوقت ده ثابت ومش بيتنازل عنه."},
  {id:"w20", t:["fixed",1280],dur:80, cat:"study",   title:"مذاكرة BIM",          detail:"أصعب جزء الأول، مراجعة في الآخر. الموبايل صامت."},
  {id:"w21", t:["fixed",1360],dur:20, cat:"worship", title:"قرآن وأذكار النوم",   detail:"صفحتين + أذكار النوم — تقفل يومك بيهم."},
  {id:"w22", t:["fixed",1380],dur:315,cat:"rest",    title:"نوم",                 detail:"من غير شاشات قبل النوم بنص ساعة."}
@@ -338,14 +338,14 @@ var FRIDAY = [
  {id:"f09", t:["fixed",735],dur:60,  cat:"worship", title:"صلاة الجمعة",         detail:"الوقت حسب مسجدك (الخطبة بتبدأ حوالي ١٢:١٥)."},
  {id:"f11", t:["fixed",840],dur:75,  cat:"rest",    title:"قيلولة",              detail:""},
  {id:"f12", t:["asr",0],    dur:20,  cat:"worship", title:"العصر",               detail:""},
- {id:"f13", t:["asr",20],   dur:10,  cat:"worship", title:"أذكار المساء",        detail:"بعد العصر على طول."},
  {id:"f14", t:["asr",30],   dur:60,  cat:"family",  title:"وقت مع البنات",       detail:"خروجة قصيرة أو لعب في البيت — نهار الجمعة ليهم."},
  {id:"f15", t:["maghrib",-57],dur:54,cat:"food",    title:"تجهيز الفطار",        detail:""},
  {id:"f16", t:["maghrib",0],dur:20,  cat:"worship", title:"المغرب — الفطار",     detail:"تمر ومية، صلاة، بعدين الأكل."},
- {id:"f17", t:["maghrib",22],dur:50, cat:"food",    title:"فطار العيلة",         detail:""},
- {id:"f18", t:["maghrib",72],dur:20, cat:"worship", title:"العشاء والاستعداد",   detail:""},
- {id:"f19", t:["maghrib",92],dur:70, cat:"worship", title:"التراويح",            detail:""},
- {id:"f20", t:["maghrib",162],dur:55,cat:"family",  title:"وقت نيللي وجميلة",    detail:"حكاية ونومهم."},
+ {id:"f16b",t:["maghrib",20],dur:10, cat:"worship", title:"أذكار المساء",        detail:"بعد المغرب."},
+ {id:"f17", t:["maghrib",30],dur:40, cat:"food",    title:"فطار العيلة",         detail:""},
+ {id:"f18", t:["maghrib",70],dur:20, cat:"worship", title:"العشاء والاستعداد",   detail:""},
+ {id:"f19", t:["maghrib",90],dur:70, cat:"worship", title:"التراويح",            detail:""},
+ {id:"f20", t:["maghrib",160],dur:55,cat:"family",  title:"وقت نيللي وجميلة",    detail:"حكاية ونومهم."},
  {id:"f21", t:["fixed",1280],dur:80, cat:"study",   title:"مذاكرة BIM",          detail:"الجمعة سيبها للمراجعة الخفيفة لو تعبان."},
  {id:"f22", t:["fixed",1360],dur:20, cat:"worship", title:"قرآن وأذكار النوم",   detail:"صفحتين + أذكار النوم."},
  {id:"f23", t:["fixed",1380],dur:315,cat:"rest",    title:"نوم",                 detail:""}
