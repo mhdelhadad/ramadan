@@ -119,6 +119,12 @@ nav.tabs svg{width:22px;height:22px}
 .hidden{display:none!important}
 h2.sec{font-size:15px;margin:14px 2px 8px;color:var(--ink)}
 .foot{text-align:center;font-size:11px;color:#93a19d;padding:16px 0 4px}
+/* khatma */
+.item .pages{font-size:11px;font-weight:800;color:var(--teal-2);background:var(--teal-soft);border-radius:7px;padding:1px 7px;white-space:nowrap;display:inline-block}
+.kbar{display:flex;gap:6px;margin:10px 0 0}
+.kstat{flex:1;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 4px;text-align:center}
+.kstat b{display:block;font-size:15px;font-weight:800;letter-spacing:-.3px}
+.kstat span{display:block;font-size:10.5px;color:var(--ink-2);margin-top:1px}
 @media (prefers-color-scheme:dark){
   :root{--bg:#0f1615;--card:#161f1e;--ink:#eaf1ef;--ink-2:#9db0ac;--line:#26332f;--teal-soft:#12312e;--gold-soft:#2c2314}
   body{background:var(--bg)}
@@ -138,6 +144,8 @@ h2.sec{font-size:15px;margin:14px 2px 8px;color:var(--ink)}
   nav.tabs{background:rgba(18,25,24,.96);border-top-color:var(--line)}
   .hero-next{color:#a9d9d2}
   .hero-next.done{color:#e8c88b}
+  .kstat{background:var(--card)}
+  .item .pages{background:#12312e;color:#a9d9d2}
 }
 </style>
 </head>
@@ -172,6 +180,45 @@ h2.sec{font-size:15px;margin:14px 2px 8px;color:var(--ink)}
 
     <div class="list" id="items"></div>
     <div class="foot">كل يوم بيتحفظ لوحده على الموبايل ده</div>
+  </section>
+
+  <!-- ===== الختمة ===== -->
+  <section id="view-khatma" class="hidden">
+    <div class="card hero">
+      <div class="ringwrap">
+        <svg width="74" height="74" viewBox="0 0 74 74">
+          <circle cx="37" cy="37" r="31" fill="none" stroke="#e8ece9" stroke-width="7"></circle>
+          <circle id="kring" cx="37" cy="37" r="31" fill="none" stroke="#b45309" stroke-width="7"
+                  stroke-linecap="round" stroke-dasharray="194.8" stroke-dashoffset="194.8"></circle>
+        </svg>
+        <div class="pct"><b id="kPctNum">0</b><span>من 604</span></div>
+      </div>
+      <div class="hero-body">
+        <div class="hero-day" id="kHeroDay">ختمة القرآن</div>
+        <div class="hero-date" id="kHeroDate">—</div>
+        <div class="hero-next" id="kHeroNext">—</div>
+      </div>
+    </div>
+
+    <div class="kbar">
+      <div class="kstat"><b id="kPagesLeft">604</b><span>صفحة فاضلة</span></div>
+      <div class="kstat"><b id="kDaysLeft">30</b><span>يوم فاضل</span></div>
+      <div class="kstat"><b id="kDayNow">1</b><span>يوم رمضان</span></div>
+    </div>
+
+    <div id="kBannerWrap"></div>
+    <div class="chips" id="kchips"></div>
+    <div class="list" id="kitems"></div>
+
+    <div class="note" style="margin-top:12px">
+      <h3>الخطة إزاي</h3>
+      <p>604 صفحة على 30 يوم = 20 صفحة في اليوم: 4 صفحات بعد كل صلاة من الخمس. يعني اليوم = جزء كامل تقريبًا، وآخر يوم بياخد الجزء 30 كامل (24 صفحة) عشان العدد يقفل 604 بالظبط.</p>
+    </div>
+    <div class="note">
+      <h3>مربوطة بورد اليوم</h3>
+      <p>ورد الفجر وورد بعد التراويح هما نفس بنود جدول اليوم — علّم واحد فيهم والتاني بيتعلم لوحده. ورد الظهر والعصر والمغرب بيتحسبوا هنا في الختمة.</p>
+    </div>
+    <div class="foot">الأرقام على مصحف المدينة (604 صفحة)</div>
   </section>
 
   <!-- ===== مواعيد الصلاة ===== -->
@@ -216,7 +263,7 @@ h2.sec{font-size:15px;margin:14px 2px 8px;color:var(--ink)}
     </div>
     <div class="note">
       <h3>القرآن والأذكار</h3>
-      <p>أذكار الصباح بعد الفجر وأذكار المساء بعد المغرب — ثابتين كل يوم. الورد ٤ صفحات: ٢ بعد الفجر و٢ بعد التراويح. لو عايز تختم في رمضان: جزء في اليوم (حوالي ساعة).</p>
+      <p>أذكار الصباح بعد الفجر وأذكار المساء بعد المغرب — ثابتين كل يوم. الورد بقى ختمة كاملة: 20 صفحة في اليوم موزعة 4 بعد كل صلاة (فجر، ظهر، عصر، مغرب، عشاء). التتبع في تاب «الختمة».</p>
     </div>
     <div class="note">
       <h3>المية والسحور</h3>
@@ -241,6 +288,10 @@ h2.sec{font-size:15px;margin:14px 2px 8px;color:var(--ink)}
   <button data-view="day" class="on">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
     اليوم
+  </button>
+  <button data-view="khatma">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.5 5 8.5 4.4 5 4.4v13.2c3.5 0 5.5.6 7 2.1 1.5-1.5 3.5-2.1 7-2.1V4.4c-3.5 0-5.5.6-7 2.1z"/><path d="M12 6.5v13.2"/></svg>
+    الختمة
   </button>
   <button data-view="prayer">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
@@ -304,7 +355,7 @@ var CATS = {
 var WORKDAY = [
  {id:"w01", t:["fajr",-43], dur:40,  cat:"food",    title:"استيقاظ + سحور",      detail:"وضوء وأكل: ماء + تمر + زبادي أو بيض + فاكهة. اقفل الأكل قبل الأذان بـ ١٠ دقايق."},
  {id:"w02", t:["fajr",0],   dur:25,  cat:"worship", title:"الفجر",               detail:"صلاة الفجر."},
- {id:"w03", t:["fajr",25],  dur:30,  cat:"worship", title:"أذكار وقرآن",         detail:"أذكار الصباح وبعدها صفحتين قرآن. ثابتين كل يوم."},
+ {id:"w03", t:["fajr",25],  dur:30,  cat:"worship", title:"أذكار وقرآن",         detail:"أذكار الصباح وبعدها 4 صفحات من ورد الختمة."},
  {id:"w04", t:["fajr",57],  dur:80,  cat:"rest",    title:"نومة الفجر",          detail:"أهم نومة في اليوم. الموبايل برّه الأوضة."},
  {id:"w05", t:["fixed",435],dur:45,  cat:"move",    title:"استيقاظ + مواصلات الشغل", detail:"استيقاظ، وبعدها على طول مواصلات الشغل. مفيش أكل ولا شرب."},
  {id:"w06", t:["fixed",480],dur:210, cat:"work",    title:"شغل — البلوك الأول",  detail:"أتقل شغل في أول اليوم: حصر، مراجعة لوحات، حسابات."},
@@ -322,14 +373,14 @@ var WORKDAY = [
  {id:"w18", t:["maghrib",90],dur:70, cat:"worship", title:"التراويح",            detail:"في المسجد لو تقدر — أحسن للتركيز من البيت."},
  {id:"w19", t:["maghrib",160],dur:55,cat:"family",  title:"وقت نيللي وجميلة",    detail:"حكاية ونومهم. الوقت ده ثابت ومش بيتنازل عنه."},
  {id:"w20", t:["fixed",1280],dur:80, cat:"study",   title:"مذاكرة BIM",          detail:"أصعب جزء الأول، مراجعة في الآخر. الموبايل صامت."},
- {id:"w21", t:["fixed",1360],dur:20, cat:"worship", title:"قرآن وأذكار النوم",   detail:"صفحتين + أذكار النوم — تقفل يومك بيهم."},
+ {id:"w21", t:["fixed",1360],dur:20, cat:"worship", title:"قرآن وأذكار النوم",   detail:"4 صفحات من ورد الختمة + أذكار النوم. لو الوقت ضاق، اقضي الباقي بعد العصر."},
  {id:"w22", t:["fixed",1380],dur:315,cat:"rest",    title:"نوم",                 detail:"من غير شاشات قبل النوم بنص ساعة."}
 ];
 
 var FRIDAY = [
  {id:"f01", t:["fajr",-43], dur:40,  cat:"food",    title:"استيقاظ + سحور",      detail:"نفس روتين أي يوم."},
  {id:"f02", t:["fajr",0],   dur:25,  cat:"worship", title:"الفجر",               detail:"صلاة الفجر."},
- {id:"f03", t:["fajr",25],  dur:30,  cat:"worship", title:"أذكار وقرآن",         detail:"صفحتين — في الجمعة خليها ٤."},
+ {id:"f03", t:["fajr",25],  dur:30,  cat:"worship", title:"أذكار وقرآن",         detail:"4 صفحات من ورد الختمة."},
  {id:"f04", t:["fajr",57],  dur:140, cat:"rest",    title:"نوم",                 detail:"الجمعة مفيش شغل — انام براحتك."},
  {id:"f05", t:["fixed",495],dur:35,  cat:"family",  title:"وقت مع البنات",        detail:"وقت هادي مع نيللي وجميلة في الصبح."},
  {id:"f06", t:["fixed",530],dur:100, cat:"study",   title:"مذاكرة BIM",          detail:"بلوك طويل ومتكامل — ده يوم المذاكرة الكبير."},
@@ -347,7 +398,7 @@ var FRIDAY = [
  {id:"f19", t:["maghrib",90],dur:70, cat:"worship", title:"التراويح",            detail:""},
  {id:"f20", t:["maghrib",160],dur:55,cat:"family",  title:"وقت نيللي وجميلة",    detail:"حكاية ونومهم."},
  {id:"f21", t:["fixed",1280],dur:80, cat:"study",   title:"مذاكرة BIM",          detail:"الجمعة سيبها للمراجعة الخفيفة لو تعبان."},
- {id:"f22", t:["fixed",1360],dur:20, cat:"worship", title:"قرآن وأذكار النوم",   detail:"صفحتين + أذكار النوم."},
+ {id:"f22", t:["fixed",1360],dur:20, cat:"worship", title:"قرآن وأذكار النوم",   detail:"4 صفحات من ورد الختمة + أذكار النوم."},
  {id:"f23", t:["fixed",1380],dur:315,cat:"rest",    title:"نوم",                 detail:""}
 ];
 
@@ -417,6 +468,120 @@ function initialIso(){
 }
 var sel = initialIso();
 var view = "day";
+
+/* ---------- ختمة القرآن ---------- */
+var K_PAGES = 604, K_DAYS = 30;
+var K_SLOTS = [
+  {key:"fajr",    label:"بعد الفجر",                  anchor:"fajr"},
+  {key:"dhuhr",   label:"بعد الظهر",                  anchor:"dhuhr"},
+  {key:"asr",     label:"بعد العصر",                  anchor:"asr"},
+  {key:"maghrib", label:"بعد المغرب",                 anchor:"maghrib"},
+  {key:"isha",    label:"بعد العشاء / بعد التراويح",  anchor:"isha"}
+];
+var K_PIDX = {fajr:4, dhuhr:6, asr:7, maghrib:8, isha:9};
+
+function kIso(day){ return PRAYERS[day-1][2]; }
+function kIsFri(day){ return parseISO(kIso(day)).getDay()===5; }
+function kPortions(day){
+  var counts = (day===K_DAYS) ? [4,5,5,5,5] : [4,4,4,4,4];
+  var base = (day===K_DAYS) ? 580 : (day-1)*20;
+  var out=[], p=base+1;
+  K_SLOTS.forEach(function(s,i){
+    var n=counts[i];
+    out.push({key:s.key, label:s.label, anchor:s.anchor, from:p, to:p+n-1, pages:n});
+    p+=n;
+  });
+  return out;
+}
+/* ورد الفجر وورد بعد التراويح هما بنود جدول اليوم نفسها */
+function kItemId(day,key){
+  if(key==="fajr") return kIsFri(day) ? "f03" : "w03";
+  if(key==="isha") return kIsFri(day) ? "f22" : "w21";
+  return "k_"+key;
+}
+function kTick(iso){ if(!store.days[iso]) store.days[iso]={}; return store.days[iso]; }
+function kDone(day,key){ var t=store.days[kIso(day)]||{}; return !!t[kItemId(day,key)]; }
+function kDayDone(day){
+  var n=0; kPortions(day).forEach(function(p){ if(kDone(day,p.key)) n++; }); return n;
+}
+function kPagesDone(){
+  var n=0;
+  for(var d=1; d<=K_DAYS; d++){
+    (function(dd){
+      kPortions(dd).forEach(function(p){ if(kDone(dd,p.key)) n+=p.pages; });
+    })(d);
+  }
+  return n;
+}
+function kNextOpen(){
+  for(var d=1; d<=K_DAYS; d++){
+    var parts=kPortions(d);
+    for(var i=0;i<parts.length;i++){ if(!kDone(d,parts[i].key)) return {day:d, page:parts[i].from}; }
+  }
+  return null;
+}
+function kTodayDay(){
+  var iso = isoOf(new Date());
+  for(var i=0;i<K_DAYS;i++){ if(PRAYERS[i][2]===iso) return PRAYERS[i][0]; }
+  return (iso < PRAYERS[0][2]) ? 1 : K_DAYS;
+}
+var ksel = kTodayDay();
+
+function renderKhatma(){
+  var pages = kPagesDone();
+  var todayDay = kTodayDay();
+  var pos = kNextOpen();
+
+  document.getElementById("kring").setAttribute("stroke-dashoffset", String(RING_LEN*(1 - pages/K_PAGES)));
+  document.getElementById("kPctNum").textContent = pages;
+  document.getElementById("kPagesLeft").textContent = (K_PAGES-pages);
+  document.getElementById("kDaysLeft").textContent = Math.max(0, Math.ceil((K_PAGES-pages)/20));
+  document.getElementById("kDayNow").textContent = todayDay;
+
+  document.getElementById("kHeroDay").textContent = pos ? ("ختمة القرآن · يوم "+pos.day+" من 30") : "ختمة القرآن · خلصت";
+  var pd = byDay[todayDay];
+  document.getElementById("kHeroDate").textContent = pd ? ("النهاردة يوم "+todayDay+" — "+pd[3]+" "+pd[1]) : "—";
+
+  var nx = document.getElementById("kHeroNext");
+  if(!pos){ nx.className="hero-next done"; nx.textContent="ختمت القرآن — تقبّل الله"; }
+  else { nx.className="hero-next"; nx.textContent="واقف عند صفحة "+pos.page+" · الجزء "+pos.day; }
+
+  var bw = document.getElementById("kBannerWrap");
+  var due = Math.min(K_PAGES, (todayDay-1)*20);
+  if(!pos){
+    bw.innerHTML = '<div class="banner teal">ختمت الـ604 صفحة. لو عايز دورة تانية، صفّر الختمة من تاب الملاحظات.</div>';
+  } else if(pages < due){
+    bw.innerHTML = '<div class="banner">متأخر بـ '+(due-pages)+' صفحة عن خطة النهاردة — زوّد صفحتين مع كل صلاة وهتلحق.</div>';
+  } else if(kDayDone(todayDay) >= 5){
+    bw.innerHTML = '<div class="banner teal">ورد النهاردة خلص كله · فاضل '+(K_PAGES-pages)+' صفحة في الختمة.</div>';
+  } else {
+    bw.innerHTML = '';
+  }
+
+  var chips="", d, n, tot, cls;
+  for(d=1; d<=K_DAYS; d++){
+    n = kDayDone(d); tot = kPortions(d).length; cls = "chip";
+    if(n>0) cls += (n>=tot ? " full" : " part");
+    if(d===ksel) cls += " sel";
+    if(d===todayDay) cls += " today";
+    chips += '<button class="'+cls+'" data-kday="'+d+'"><span>'+d+'</span><i class="dot"></i></button>';
+  }
+  document.getElementById("kchips").innerHTML = chips;
+
+  var p = PRAYERS[ksel-1], parts = kPortions(ksel), h="";
+  parts.forEach(function(pt){
+    var done = kDone(ksel, pt.key);
+    var m = toMin(p[K_PIDX[pt.anchor]]);
+    var linked = (pt.key==="fajr" || pt.key==="isha");
+    h += '<div class="item'+(done?" done":"")+'" data-kkey="'+pt.key+'">'
+      +   '<div class="time"><b>'+fmtTime(m)+'</b><small>'+pt.pages+' صفحة</small></div>'
+      +   '<div class="body"><div class="title">'+pt.label+' <span class="pages">صفحة '+pt.from+'–'+pt.to+'</span></div>'
+      +   '<div class="detail">الجزء '+ksel+(linked? ' · نفس الورد اللي في جدول اليوم' : '')+'</div></div>'
+      +   '<div class="check"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg></div>'
+      + '</div>';
+  });
+  document.getElementById("kitems").innerHTML = h;
+}
 
 /* ---------- الرسم ---------- */
 var RING_LEN = 2*Math.PI*31;
@@ -534,7 +699,7 @@ function renderPrayerTable(){
 
 function switchView(v){
   view = v;
-  ["day","prayer","notes"].forEach(function(k){
+  ["day","khatma","prayer","notes"].forEach(function(k){
     document.getElementById("view-"+k).classList.toggle("hidden", k!==v);
   });
   document.querySelectorAll("nav.tabs button").forEach(function(b){
@@ -549,7 +714,7 @@ document.getElementById("items").addEventListener("click", function(e){
   var id = row.getAttribute("data-id");
   var t = ticks(sel);
   if(t[id]) delete t[id]; else t[id]=1;
-  save(); renderDay();
+  save(); renderDay(); renderKhatma();
 });
 
 document.getElementById("chips").addEventListener("click", function(e){
@@ -557,6 +722,23 @@ document.getElementById("chips").addEventListener("click", function(e){
   sel = b.getAttribute("data-iso");
   renderDay();
   window.scrollTo({top:0,behavior:"smooth"});
+});
+
+document.getElementById("kchips").addEventListener("click", function(e){
+  var b = e.target.closest(".chip"); if(!b) return;
+  ksel = +b.getAttribute("data-kday");
+  renderKhatma();
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+
+document.getElementById("kitems").addEventListener("click", function(e){
+  var row = e.target.closest(".item"); if(!row) return;
+  var key = row.getAttribute("data-kkey");
+  var iso = kIso(ksel);
+  var t = kTick(iso);
+  var id = kItemId(ksel, key);
+  if(t[id]) delete t[id]; else t[id]=1;
+  save(); renderKhatma(); renderDay();
 });
 
 document.getElementById("prayerRows").addEventListener("click", function(e){
@@ -573,7 +755,7 @@ document.getElementById("btnReset").addEventListener("click", function(){
   var pn = byIso[sel] ? ("يوم " + byIso[sel][0]) : "ده";
   if(!confirm("تصفير علامات " + pn + "؟")) return;
   store.days[sel] = {};
-  save(); renderDay();
+  save(); renderDay(); renderKhatma();
 });
 
 document.getElementById("btnBackup").addEventListener("click", function(){
@@ -591,7 +773,7 @@ document.getElementById("btnRestore").addEventListener("click", function(){
     var o = JSON.parse(txt);
     if(!o || !o.days) throw new Error("bad");
     store = {days: o.days};
-    save(); renderDay();
+    save(); renderDay(); renderKhatma();
     alert("اتسترجع التقدم.");
   }catch(err){ alert("النص مش صالح."); }
 });
@@ -599,6 +781,7 @@ document.getElementById("btnRestore").addEventListener("click", function(){
 /* ---------- تشغيل ---------- */
 load();
 renderDay();
+renderKhatma();
 renderPrayerTable();
 switchView("day");
 setInterval(function(){ if(view==="day") renderDay(); }, 60000);
