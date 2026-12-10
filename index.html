@@ -125,6 +125,8 @@ h2.sec{font-size:15px;margin:14px 2px 8px;color:var(--ink)}
 .kstat{flex:1;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 4px;text-align:center}
 .kstat b{display:block;font-size:15px;font-weight:800;letter-spacing:-.3px}
 .kstat span{display:block;font-size:10.5px;color:var(--ink-2);margin-top:1px}
+.item.kitem.done .title{text-decoration:none}
+.item.kitem.done .title .tt{text-decoration:line-through}
 @media (prefers-color-scheme:dark){
   :root{--bg:#0f1615;--card:#161f1e;--ink:#eaf1ef;--ink-2:#9db0ac;--line:#26332f;--teal-soft:#12312e;--gold-soft:#2c2314}
   body{background:var(--bg)}
@@ -573,9 +575,9 @@ function renderKhatma(){
     var done = kDone(ksel, pt.key);
     var m = toMin(p[K_PIDX[pt.anchor]]);
     var linked = (pt.key==="fajr" || pt.key==="isha");
-    h += '<div class="item'+(done?" done":"")+'" data-kkey="'+pt.key+'">'
+    h += '<div class="item kitem'+(done?" done":"")+'" data-kkey="'+pt.key+'">'
       +   '<div class="time"><b>'+fmtTime(m)+'</b><small>'+pt.pages+' صفحة</small></div>'
-      +   '<div class="body"><div class="title">'+pt.label+' <span class="pages">صفحة '+pt.from+'–'+pt.to+'</span></div>'
+      +   '<div class="body"><div class="title"><span class="tt">'+pt.label+'</span><span class="pages">صفحة '+pt.from+'–'+pt.to+'</span></div>'
       +   '<div class="detail">الجزء '+ksel+(linked? ' · نفس الورد اللي في جدول اليوم' : '')+'</div></div>'
       +   '<div class="check"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg></div>'
       + '</div>';
