@@ -24,7 +24,7 @@ html,body{margin:0;padding:0}
 body{
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic",Tahoma,Arial,sans-serif;
   background:var(--bg); color:var(--ink); font-size:16px; line-height:1.5;
-  padding-bottom:calc(126px + env(safe-area-inset-bottom));
+  padding-bottom:calc(146px + env(safe-area-inset-bottom));
   -webkit-text-size-adjust:100%;
 }
 header{
@@ -111,7 +111,7 @@ button.ghost{font-family:inherit;font-size:13px;font-weight:700;border:1px solid
 button.ghost:active{background:#eef4f2}
 /* tabs */
 nav.tabs{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);
-  display:flex;padding:8px 8px calc(46px + env(safe-area-inset-bottom));z-index:20}
+  display:flex;padding:8px 8px calc(64px + env(safe-area-inset-bottom));z-index:20}
 nav.tabs button{flex:1;background:none;border:0;font-family:inherit;font-size:11.5px;font-weight:700;color:#8a9995;padding:6px 2px;border-radius:12px;cursor:pointer;
   display:flex;flex-direction:column;align-items:center;gap:3px}
 nav.tabs button.on{color:var(--teal)}
@@ -120,7 +120,7 @@ nav.tabs svg{width:22px;height:22px}
 h2.sec{font-size:15px;margin:14px 2px 8px;color:var(--ink)}
 .foot{text-align:center;font-size:11px;color:#93a19d;padding:16px 0 4px}
 /* khatma */
-.item .pages{font-size:11px;font-weight:800;color:var(--teal-2);background:var(--teal-soft);border-radius:7px;padding:1px 7px;white-space:nowrap;display:inline-block}
+.item .pages{font-size:11px;font-weight:800;color:var(--teal-2);background:var(--teal-soft);border-radius:7px;padding:1px 7px;white-space:nowrap;display:inline-block;text-decoration:none;margin-inline-start:2px}
 .kbar{display:flex;gap:6px;margin:10px 0 0}
 .kstat{flex:1;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 4px;text-align:center}
 .kstat b{display:block;font-size:15px;font-weight:800;letter-spacing:-.3px}
