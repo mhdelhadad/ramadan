@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="رمضان">
+<title>برنامج رمضان — محمد</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{
+  --teal:#0f766e; --teal-2:#115e59; --teal-soft:#e6f2f0;
+  --gold:#b45309; --gold-soft:#fdf3e3;
+  --bg:#f5f6f4; --card:#ffffff; --ink:#14211f; --ink-2:#5b6b68; --line:#e6e9e5;
+  --worship:#0f766e; --work:#1d4ed8; --rest:#6d28d9; --family:#be185d; --study:#b45309; --food:#c2410c; --move:#475569;
+  --radius:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic",Tahoma,Arial,sans-serif;
+  background:var(--bg); color:var(--ink); font-size:16px; line-height:1.5;
+  padding-bottom:calc(126px + env(safe-area-inset-bottom));
+  -webkit-text-size-adjust:100%;
+}
+header{
+  background:linear-gradient(160deg,#0f766e 0%,#0b5f58 100%);
+  color:#fff; padding:calc(14px + env(safe-area-inset-top)) 18px 16px;
+  border-radius:0 0 22px 22px; position:relative; overflow:hidden;
+}
+header .moon{position:absolute;left:-26px;top:-30px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.07)}
+header .moon:after{content:"";position:absolute;right:34px;top:34px;width:130px;height:130px;border-radius:50%;background:#0d6b64}
+h1{margin:0;font-size:19px;font-weight:700;letter-spacing:.2px}
+.sub{margin-top:2px;font-size:12.5px;opacity:.82}
+main{padding:14px 14px 8px;max-width:560px;margin:0 auto}
+.card{background:var(--card);border-radius:var(--radius);border:1px solid var(--line);box-shadow:0 1px 2px rgba(16,32,29,.04)}
+/* hero */
+.hero{display:flex;align-items:center;gap:14px;padding:14px 16px}
+.ringwrap{position:relative;width:74px;height:74px;flex:0 0 74px}
+.ringwrap svg{transform:rotate(-90deg)}
+.ringwrap .pct{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05}
+.ringwrap .pct b{font-size:18px;font-weight:800}
+.ringwrap .pct span{font-size:9.5px;color:var(--ink-2)}
+.hero-body{min-width:0;flex:1}
+.hero-day{font-size:15px;font-weight:700}
+.hero-date{font-size:12.5px;color:var(--ink-2);margin-top:1px}
+.hero-next{margin-top:8px;font-size:13px;font-weight:600;color:var(--teal-2);background:var(--teal-soft);border-radius:10px;padding:5px 9px;display:inline-block}
+.hero-next.done{color:#7c2d12;background:var(--gold-soft)}
+/* chips */
+.chips{display:flex;gap:7px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;min-width:40px;height:38px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  font-size:13.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;padding:0 8px}
+.chip .dot{width:4px;height:4px;border-radius:50%;background:transparent}
+.chip.part .dot{background:var(--gold)}
+.chip.full .dot{background:var(--teal)}
+.chip.sel{background:var(--teal);border-color:var(--teal);color:#fff}
+.chip.sel .dot{background:#fff;opacity:.9}
+.chip.today{box-shadow:inset 0 0 0 2px rgba(180,83,9,.35)}
+/* banner */
+.banner{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--gold-soft);border:1px solid #f0dcbc;color:#7c4a08;font-size:13px}
+.banner.teal{background:var(--teal-soft);border-color:#cfe6e3;color:var(--teal-2)}
+/* items */
+.list{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+.item{display:flex;align-items:flex-start;gap:11px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 12px;cursor:pointer;
+  transition:background .12s ease,border-color .12s ease}
+.item.now{border-color:#9ecfc9;background:#f4fbfa;box-shadow:0 0 0 2px rgba(15,118,110,.08)}
+.item.done{background:#f7faf8}
+.item .time{flex:0 0 62px;text-align:center;padding-top:1px}
+.item .time b{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.2px}
+.item .time small{display:block;font-size:10.5px;color:var(--ink-2);margin-top:2px}
+.item .body{flex:1;min-width:0}
+.item .title{font-size:14.5px;font-weight:700;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.item.done .title{color:#6b7a77;text-decoration:line-through;text-decoration-thickness:1px}
+.item .cat{width:7px;height:7px;border-radius:50%;flex:0 0 7px}
+.item .detail{font-size:12px;color:var(--ink-2);margin-top:3px}
+.item.done .detail{opacity:.6}
+.item .check{flex:0 0 26px;width:26px;height:26px;border-radius:50%;border:2px solid #cfd8d4;display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:14px;margin-top:1px;transition:all .12s ease}
+.item.done .check{background:var(--teal);border-color:var(--teal)}
+.check svg{opacity:0;transition:opacity .12s}
+.item.done .check svg{opacity:1}
+/* prayer month list */
+.pnote{margin:0 2px 10px;font-size:11.5px;color:var(--ink-2)}
+.pday{background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px 11px 8px;margin-bottom:8px;cursor:pointer}
+.phead{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.pnum{flex:0 0 26px;width:26px;height:26px;border-radius:9px;background:var(--teal-soft);color:var(--teal-2);
+  font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.pdate{font-size:12.5px;font-weight:700;color:#33433f}
+.ptag{margin-inline-start:auto;font-size:10.5px;background:#eef7ee;color:#2f6b34;border-radius:7px;padding:2px 7px;white-space:nowrap}
+.ptimes{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;text-align:center}
+.ptimes span{display:block;font-size:9.5px;color:var(--ink-2);margin-bottom:1px}
+.ptimes b{font-size:12.5px;font-weight:800;letter-spacing:-.3px}
+.ptimes .mg b{color:var(--gold)}
+.pday.last10{background:#f6faf4;border-color:#d9e7d4}
+.pday.today-row{background:var(--teal-soft);border-color:#a9d3cd;box-shadow:0 0 0 2px rgba(15,118,110,.08)}
+.pday.today-row .pnum{background:var(--teal);color:#fff}
+.legend{margin:10px 2px 0;font-size:11.5px;color:var(--ink-2);display:flex;gap:12px;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:4px;vertical-align:-1px}
+/* notes */
+.note{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:9px}
+.note h3{margin:0 0 4px;font-size:14px;color:var(--teal-2)}
+.note p{margin:0;font-size:13px;color:#37474a}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+button.ghost{font-family:inherit;font-size:13px;font-weight:700;border:1px solid #cfd8d4;background:#fff;color:var(--teal-2);
+  padding:9px 12px;border-radius:11px;cursor:pointer}
+button.ghost:active{background:#eef4f2}
+/* tabs */
+nav.tabs{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);
+  display:flex;padding:8px 8px calc(46px + env(safe-area-inset-bottom));z-index:20}
+nav.tabs button{flex:1;background:none;border:0;font-family:inherit;font-size:11.5px;font-weight:700;color:#8a9995;padding:6px 2px;border-radius:12px;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:3px}
+nav.tabs button.on{color:var(--teal)}
+nav.tabs svg{width:22px;height:22px}
+.hidden{display:none!important}
+h2.sec{font-size:15px;margin:14px 2px 8px;color:var(--ink)}
+.foot{text-align:center;font-size:11px;color:#93a19d;padding:16px 0 4px}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0f1615;--card:#161f1e;--ink:#eaf1ef;--ink-2:#9db0ac;--line:#26332f;--teal-soft:#12312e;--gold-soft:#2c2314}
+  body{background:var(--bg)}
+  .item{background:var(--card)}
+  .item.now{background:#132523;border-color:#2b5651}
+  .item.done{background:#131c1a}
+  .chip{background:var(--card)}
+  .pday{background:var(--card)}
+  .pday.last10{background:#14201a;border-color:#24352a}
+  .pday.today-row{background:#12312e;border-color:#2b5651}
+  .pdate{color:#cfe0dc}
+  .ptag{background:#1b3324;color:#9ecfa6}
+  .note{background:var(--card)}
+  .banner{background:#2c2314;border-color:#4a3a1c;color:#e8c88b}
+  .banner.teal{background:#12312e;border-color:#254d48;color:#a9d9d2}
+  button.ghost{background:var(--card);border-color:#2d3a36;color:#a9d9d2}
+  nav.tabs{background:rgba(18,25,24,.96);border-top-color:var(--line)}
+  .hero-next{color:#a9d9d2}
+  .hero-next.done{color:#e8c88b}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="moon"></div>
+  <h1>برنامج رمضان</h1>
+  <div class="sub">بورسعيد · رمضان ١٤٤٨ · ٨ فبراير – ٩ مارس ٢٠٢٧</div>
+</header>
+
+<main>
+  <!-- ===== اليوم ===== -->
+  <section id="view-day">
+    <div class="card hero">
+      <div class="ringwrap">
+        <svg width="74" height="74" viewBox="0 0 74 74">
+          <circle cx="37" cy="37" r="31" fill="none" stroke="#e8ece9" stroke-width="7"></circle>
+          <circle id="ring" cx="37" cy="37" r="31" fill="none" stroke="#0f766e" stroke-width="7"
+                  stroke-linecap="round" stroke-dasharray="194.8" stroke-dashoffset="194.8"></circle>
+        </svg>
+        <div class="pct"><b id="pctNum">0</b><span id="pctOf">من 0</span></div>
+      </div>
+      <div class="hero-body">
+        <div class="hero-day" id="heroDay">—</div>
+        <div class="hero-date" id="heroDate">—</div>
+        <div class="hero-next" id="heroNext">—</div>
+      </div>
+    </div>
+
+    <div class="chips" id="chips"></div>
+    <div id="bannerWrap"></div>
+
+    <div class="list" id="items"></div>
+    <div class="foot">كل يوم بيتحفظ لوحده على الموبايل ده</div>
+  </section>
+
+  <!-- ===== مواعيد الصلاة ===== -->
+  <section id="view-prayer" class="hidden">
+    <h2 class="sec">مواعيد الصلاة والفطار — بورسعيد</h2>
+    <div class="pnote">بنظام ٢٤ ساعة · المغرب هو الفطار · دوس على أي يوم يفتح جدوله</div>
+    <div id="prayerRows"></div>
+    <div class="legend">
+      <span><i style="background:#f6faf4;border:1px solid #cfe0cf"></i>العشر الأواخر (٢١–٣٠)</span>
+      <span><i style="background:#e6f2f0;border:1px solid #b9dad5"></i>النهاردة</span>
+    </div>
+    <div class="note" style="margin-top:12px">
+      <h3>الأوقات محسوبة إزاي</h3>
+      <p>محسوبة لبورسعيد (٣١.٢٧ شمال، ٣٢.٣٠ شرق) بطريقة الهيئة المصرية العامة للمساحة، بتوقيت مصر. الفجر بيقدّم ٢٨ دقيقة والمغرب بيتأخر ٢٢ دقيقة على مدار الشهر.</p>
+    </div>
+    <div class="foot">المواعيد من ملف البرنامج الأصلي</div>
+  </section>
+
+  <!-- ===== ملاحظات ===== -->
+  <section id="view-notes" class="hidden">
+    <h2 class="sec">ملاحظات وتعديلات</h2>
+
+    <div class="note">
+      <h3>بداية رمضان</h3>
+      <p>المعهد القومي للبحوث الفلكية: أول رمضان الاثنين ٨ فبراير ٢٠٢٧. ودار الإفتاء هي اللي بتعلن رسمي — لو أعلنوا ٩ فبراير، كل حاجة بتتحرك يوم.</p>
+    </div>
+    <div class="note">
+      <h3>مواعيد الشغل</h3>
+      <p>الجدول مفترض شغل من ٨ لـ ٢:٣٠. لو شغلك بيبدأ ٩، حرّك بلوك الشغل والمواصلات ساعة قدام، وسيب باقي اليوم زي ما هو. ولو بتشتغل السبت، اعتبره يوم عمل عادي.</p>
+    </div>
+    <div class="note">
+      <h3>النوم</h3>
+      <p>خمس ساعات بالليل، وساعة و٢٠ بعد الفجر — يعني حوالي ٦ ساعات و٢٠. لو حسيت بتعب، زوّد القيلولة ربع ساعة وقلل المذاكرة بنفس المقدار.</p>
+    </div>
+    <div class="note">
+      <h3>المذاكرة</h3>
+      <p>ساعة و٢٠ كل يوم — يعني حوالي ٤٠ ساعة في الشهر، كفاية لجزء كبير من دبلومة BIM. لو عندك سيشن لايف في الكيان، بدّل بلوك المذاكرة بوقت السيشن.</p>
+    </div>
+    <div class="note">
+      <h3>العشر الأواخر (من ٢١ رمضان)</h3>
+      <p>قلل المذاكرة لـ ٤٥ دقيقة وزوّد القرآن والقيام. الوقت ده بييجي من المذاكرة مش من النوم.</p>
+    </div>
+    <div class="note">
+      <h3>القرآن والأذكار</h3>
+      <p>أذكار الصباح بعد الفجر وأذكار المساء بعد العصر — ثابتين كل يوم. الورد ٤ صفحات: ٢ بعد الفجر و٢ بعد التراويح. لو عايز تختم في رمضان: جزء في اليوم (حوالي ساعة).</p>
+    </div>
+    <div class="note">
+      <h3>المية والسحور</h3>
+      <p>من الفطار للفجر ٢–٣ لتر موزعة، وتجنّب الكافيين بعد التراويح. السحور من غير ملوحة وسكريات سريعة — المخللات والمقليات بتخليك عطشان طول اليوم.</p>
+    </div>
+
+    <h2 class="sec">البيانات</h2>
+    <div class="note">
+      <h3>التقدم محفوظ على الموبايل ده</h3>
+      <p>علامات «خلصت» بتتحفظ في المتصفح على الجهاز ده بس. لو هتفتح البرنامج على موبايل تاني، اعمل نسخة احتياطية واسترجعها هناك.</p>
+      <div class="btnrow">
+        <button class="ghost" id="btnBackup">نسخة احتياطية</button>
+        <button class="ghost" id="btnRestore">استرجاع</button>
+        <button class="ghost" id="btnReset">تصفير اليوم</button>
+      </div>
+    </div>
+    <div class="foot">الأوقات والجدول من ملف برنامج رمضان — بورسعيد ١٤٤٨</div>
+  </section>
+</main>
+
+<nav class="tabs">
+  <button data-view="day" class="on">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+    اليوم
+  </button>
+  <button data-view="prayer">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+    الصلاة
+  </button>
+  <button data-view="notes">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11l3 3v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M8 9h7M8 13h7M8 17h4"/></svg>
+    ملاحظات
+  </button>
+</nav>
+
+<script>
+"use strict";
+
+/* ---------- بيانات مواعيد الصلاة (بورسعيد، رمضان ١٤٤٨) ---------- */
+/* [رقم رمضان, التاريخ, ISO, اليوم, الفجر, الشروق, الظهر, العصر, المغرب, العشاء] */
+var PRAYERS = [
+ [1,"8 فبراير","2027-02-08","الاثنين","05:09","06:38","12:05","15:08","17:32","18:52"],
+ [2,"9 فبراير","2027-02-09","الثلاثاء","05:09","06:38","12:05","15:09","17:33","18:52"],
+ [3,"10 فبراير","2027-02-10","الأربعاء","05:08","06:37","12:05","15:09","17:33","18:53"],
+ [4,"11 فبراير","2027-02-11","الخميس","05:07","06:36","12:05","15:10","17:34","18:54"],
+ [5,"12 فبراير","2027-02-12","الجمعة","05:06","06:35","12:05","15:11","17:35","18:55"],
+ [6,"13 فبراير","2027-02-13","السبت","05:06","06:34","12:05","15:11","17:36","18:55"],
+ [7,"14 فبراير","2027-02-14","الأحد","05:05","06:33","12:05","15:12","17:37","18:56"],
+ [8,"15 فبراير","2027-02-15","الاثنين","05:04","06:33","12:05","15:12","17:38","18:57"],
+ [9,"16 فبراير","2027-02-16","الثلاثاء","05:03","06:32","12:05","15:13","17:39","18:58"],
+ [10,"17 فبراير","2027-02-17","الأربعاء","05:02","06:31","12:05","15:14","17:39","18:58"],
+ [11,"18 فبراير","2027-02-18","الخميس","05:01","06:30","12:05","15:14","17:40","18:59"],
+ [12,"19 فبراير","2027-02-19","الجمعة","05:01","06:29","12:05","15:15","17:41","19:00"],
+ [13,"20 فبراير","2027-02-20","السبت","05:00","06:28","12:05","15:15","17:42","19:00"],
+ [14,"21 فبراير","2027-02-21","الأحد","04:59","06:27","12:04","15:16","17:43","19:01"],
+ [15,"22 فبراير","2027-02-22","الاثنين","04:58","06:26","12:04","15:16","17:43","19:02"],
+ [16,"23 فبراير","2027-02-23","الثلاثاء","04:57","06:25","12:04","15:17","17:44","19:03"],
+ [17,"24 فبراير","2027-02-24","الأربعاء","04:56","06:24","12:04","15:17","17:45","19:03"],
+ [18,"25 فبراير","2027-02-25","الخميس","04:55","06:23","12:04","15:18","17:46","19:04"],
+ [19,"26 فبراير","2027-02-26","الجمعة","04:54","06:21","12:04","15:18","17:46","19:05"],
+ [20,"27 فبراير","2027-02-27","السبت","04:53","06:20","12:04","15:19","17:47","19:06"],
+ [21,"28 فبراير","2027-02-28","الأحد","04:52","06:19","12:03","15:19","17:48","19:06"],
+ [22,"1 مارس","2027-03-01","الاثنين","04:51","06:18","12:03","15:19","17:49","19:07"],
+ [23,"2 مارس","2027-03-02","الثلاثاء","04:49","06:17","12:03","15:20","17:49","19:08"],
+ [24,"3 مارس","2027-03-03","الأربعاء","04:48","06:16","12:03","15:20","17:50","19:08"],
+ [25,"4 مارس","2027-03-04","الخميس","04:47","06:15","12:03","15:21","17:51","19:09"],
+ [26,"5 مارس","2027-03-05","الجمعة","04:46","06:14","12:02","15:21","17:52","19:10"],
+ [27,"6 مارس","2027-03-06","السبت","04:45","06:12","12:02","15:21","17:52","19:10"],
+ [28,"7 مارس","2027-03-07","الأحد","04:44","06:11","12:02","15:22","17:53","19:11"],
+ [29,"8 مارس","2027-03-08","الاثنين","04:43","06:10","12:02","15:22","17:54","19:12"],
+ [30,"9 مارس","2027-03-09","الثلاثاء","04:41","06:09","12:01","15:22","17:54","19:13"]
+];
+
+var CATS = {
+  worship:{label:"عبادة", color:"var(--worship)"},
+  work:{label:"شغل", color:"var(--work)"},
+  rest:{label:"نوم / راحة", color:"var(--rest)"},
+  family:{label:"عيلة", color:"var(--family)"},
+  study:{label:"مذاكرة", color:"var(--study)"},
+  food:{label:"أكل", color:"var(--food)"},
+  move:{label:"تنقل", color:"var(--move)"}
+};
+
+/* الوقت: ["fajr",-43] أو ["fixed",435] */
+var WORKDAY = [
+ {id:"w01", t:["fajr",-43], dur:40,  cat:"food",    title:"استيقاظ + سحور",      detail:"وضوء وأكل: ماء + تمر + زبادي أو بيض + فاكهة. اقفل الأكل قبل الأذان بـ ١٠ دقايق."},
+ {id:"w02", t:["fajr",0],   dur:25,  cat:"worship", title:"الفجر",               detail:"صلاة الفجر."},
+ {id:"w03", t:["fajr",25],  dur:30,  cat:"worship", title:"أذكار وقرآن",         detail:"أذكار الصباح وبعدها صفحتين قرآن. ثابتين كل يوم."},
+ {id:"w04", t:["fajr",57],  dur:80,  cat:"rest",    title:"نومة الفجر",          detail:"أهم نومة في اليوم. الموبايل برّه الأوضة."},
+ {id:"w05", t:["fixed",435],dur:45,  cat:"food",    title:"استيقاظ وفطار",       detail:"قهوة أو شاي، وبعدها مواصلات الشغل."},
+ {id:"w06", t:["fixed",480],dur:210, cat:"work",    title:"شغل — البلوك الأول",  detail:"أتقل شغل في أول اليوم: حصر، مراجعة لوحات، حسابات."},
+ {id:"w07", t:["fixed",690],dur:15,  cat:"rest",    title:"استراحة",             detail:"مشي قصير أو تمدد + مية."},
+ {id:"w08", t:["fixed",705],dur:165, cat:"work",    title:"شغل — البلوك التاني", detail:"مكالمات، متابعات، وتقفيل الملفات."},
+ {id:"w09", t:["dhuhr",0],  dur:15,  cat:"worship", title:"الظهر",               detail:"لو متاح تصليها في الشغل."},
+ {id:"w10", t:["fixed",870],dur:30,  cat:"move",    title:"رجوع البيت",          detail:""},
+ {id:"w11", t:["asr",0],    dur:20,  cat:"worship", title:"العصر",               detail:""},
+ {id:"w12", t:["asr",20],   dur:10,  cat:"worship", title:"أذكار المساء",        detail:"بعد العصر على طول — ثابتة كل يوم."},
+ {id:"w13", t:["asr",30],   dur:80,  cat:"rest",    title:"قيلولة",              detail:"ساعة وثلث بالكتير — أكتر من كده بيقلب الليل."},
+ {id:"w14", t:["maghrib",-37],dur:35,cat:"food",    title:"تجهيز الفطار",        detail:"خلّي نيللي وجميلة يساعدوا في السفرة."},
+ {id:"w15", t:["maghrib",0],dur:20,  cat:"worship", title:"المغرب — الفطار",     detail:"تمر ومية الأول، صلاة، بعدين الأكل."},
+ {id:"w16", t:["maghrib",22],dur:50, cat:"food",    title:"فطار العيلة",         detail:"شوربة + بروتين + خضار. من غير تقل عشان التراويح."},
+ {id:"w17", t:["maghrib",72],dur:20, cat:"worship", title:"العشاء والاستعداد",   detail:""},
+ {id:"w18", t:["maghrib",92],dur:70, cat:"worship", title:"التراويح",            detail:"في المسجد لو تقدر — أحسن للتركيز من البيت."},
+ {id:"w19", t:["maghrib",162],dur:55,cat:"family",  title:"وقت نيللي وجميلة",    detail:"حكاية ونومهم. الوقت ده ثابت ومش بيتنازل عنه."},
+ {id:"w20", t:["fixed",1280],dur:80, cat:"study",   title:"مذاكرة BIM",          detail:"أصعب جزء الأول، مراجعة في الآخر. الموبايل صامت."},
+ {id:"w21", t:["fixed",1360],dur:20, cat:"worship", title:"قرآن وأذكار النوم",   detail:"صفحتين + أذكار النوم — تقفل يومك بيهم."},
+ {id:"w22", t:["fixed",1380],dur:315,cat:"rest",    title:"نوم",                 detail:"من غير شاشات قبل النوم بنص ساعة."}
+];
+
+var FRIDAY = [
+ {id:"f01", t:["fajr",-43], dur:40,  cat:"food",    title:"استيقاظ + سحور",      detail:"نفس روتين أي يوم."},
+ {id:"f02", t:["fajr",0],   dur:25,  cat:"worship", title:"الفجر",               detail:"صلاة الفجر."},
+ {id:"f03", t:["fajr",25],  dur:30,  cat:"worship", title:"أذكار وقرآن",         detail:"صفحتين — في الجمعة خليها ٤."},
+ {id:"f04", t:["fajr",57],  dur:140, cat:"rest",    title:"نوم",                 detail:"الجمعة مفيش شغل — انام براحتك."},
+ {id:"f05", t:["fixed",495],dur:35,  cat:"food",    title:"فطار والبنات",        detail:"فطار هادي مع نيللي وجميلة."},
+ {id:"f06", t:["fixed",530],dur:100, cat:"study",   title:"مذاكرة BIM",          detail:"بلوك طويل ومتكامل — ده يوم المذاكرة الكبير."},
+ {id:"f07", t:["fixed",630],dur:25,  cat:"rest",    title:"استراحة + مشي",       detail:""},
+ {id:"f08", t:["fixed",655],dur:75,  cat:"study",   title:"مراجعة أسبوع BIM",    detail:"راجع اللي فات من الأسبوع + تمارين."},
+ {id:"f09", t:["fixed",735],dur:60,  cat:"worship", title:"صلاة الجمعة",         detail:"الوقت حسب مسجدك (الخطبة بتبدأ حوالي ١٢:١٥)."},
+ {id:"f10", t:["fixed",795],dur:45,  cat:"food",    title:"غدا خفيف",            detail:""},
+ {id:"f11", t:["fixed",840],dur:75,  cat:"rest",    title:"قيلولة",              detail:""},
+ {id:"f12", t:["asr",0],    dur:20,  cat:"worship", title:"العصر",               detail:""},
+ {id:"f13", t:["asr",20],   dur:10,  cat:"worship", title:"أذكار المساء",        detail:"بعد العصر على طول."},
+ {id:"f14", t:["asr",30],   dur:60,  cat:"family",  title:"وقت مع البنات",       detail:"خروجة قصيرة أو لعب في البيت — نهار الجمعة ليهم."},
+ {id:"f15", t:["maghrib",-57],dur:54,cat:"food",    title:"تجهيز الفطار",        detail:""},
+ {id:"f16", t:["maghrib",0],dur:20,  cat:"worship", title:"المغرب — الفطار",     detail:"تمر ومية، صلاة، بعدين الأكل."},
+ {id:"f17", t:["maghrib",22],dur:50, cat:"food",    title:"فطار العيلة",         detail:""},
+ {id:"f18", t:["maghrib",72],dur:20, cat:"worship", title:"العشاء والاستعداد",   detail:""},
+ {id:"f19", t:["maghrib",92],dur:70, cat:"worship", title:"التراويح",            detail:""},
+ {id:"f20", t:["maghrib",162],dur:55,cat:"family",  title:"وقت نيللي وجميلة",    detail:"حكاية ونومهم."},
+ {id:"f21", t:["fixed",1280],dur:80, cat:"study",   title:"مذاكرة BIM",          detail:"الجمعة سيبها للمراجعة الخفيفة لو تعبان."},
+ {id:"f22", t:["fixed",1360],dur:20, cat:"worship", title:"قرآن وأذكار النوم",   detail:"صفحتين + أذكار النوم."},
+ {id:"f23", t:["fixed",1380],dur:315,cat:"rest",    title:"نوم",                 detail:""}
+];
+
+/* ---------- أدوات ---------- */
+function toMin(s){ var p=s.split(":"); return (+p[0])*60+(+p[1]); }
+function parseISO(iso){ var p=iso.split("-"); return new Date(+p[0], +p[1]-1, +p[2]); }
+function isoOf(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function fmtTime(m){
+  m=((m%1440)+1440)%1440;
+  var h=Math.floor(m/60), mi=m%60;
+  var suf = h<12 ? "ص" : "م";
+  var h12 = h%12; if(h12===0) h12=12;
+  return h12+":"+String(mi).padStart(2,"0")+" "+suf;
+}
+function fmtDur(m){
+  if(m>=60){ var h=Math.floor(m/60), r=m%60; return r? h+" س "+r+" د" : h+" س"; }
+  return m+" د";
+}
+function pad2(n){ return String(n).padStart(2,"0"); }
+
+var byIso={}, byDay={};
+PRAYERS.forEach(function(p){ byIso[p[2]]=p; byDay[p[0]]=p; });
+
+function itemsFor(iso){
+  var p = byIso[iso];
+  var isFri = parseISO(iso).getDay()===5;
+  var tpl = isFri ? FRIDAY : WORKDAY;
+  var anchors = p ? {fajr:toMin(p[4]), dhuhr:toMin(p[6]), asr:toMin(p[7]), maghrib:toMin(p[8])} : {fajr:298,dhuhr:724,asr:916,maghrib:1063};
+  return tpl.map(function(it){
+    var m = it.t[0]==="fixed" ? it.t[1] : anchors[it.t[0]]+it.t[1];
+    return {id:it.id, title:it.title, detail:it.detail, dur:it.dur, cat:it.cat, min:m};
+  }).sort(function(a,b){ return a.min-b.min; });
+}
+
+/* ---------- الحالة ---------- */
+var KEY="ramadan1448.v1";
+var store = {days:{}};
+function load(){
+  try{
+    var raw = localStorage.getItem(KEY);
+    if(raw){ var o=JSON.parse(raw); if(o && o.days) store=o; }
+  }catch(e){}
+}
+function save(){
+  try{ localStorage.setItem(KEY, JSON.stringify(store)); }
+  catch(e){ /* التخزين مقفول */ }
+}
+function ticks(iso){
+  if(!store.days[iso]) store.days[iso]={};
+  return store.days[iso];
+}
+function doneCount(iso){
+  var t=store.days[iso]||{}, n=0;
+  itemsFor(iso).forEach(function(it){ if(t[it.id]) n++; });
+  return n;
+}
+
+/* اليوم المختار */
+function initialIso(){
+  var now = new Date();
+  var iso = isoOf(now);
+  if(byIso[iso]) return iso;
+  var start = parseISO(PRAYERS[0][2]), end = parseISO(PRAYERS[29][2]);
+  if(now < start) return PRAYERS[0][2];
+  if(now > end) return PRAYERS[29][2];
+  return iso;
+}
+var sel = initialIso();
+var view = "day";
+
+/* ---------- الرسم ---------- */
+var RING_LEN = 2*Math.PI*31;
+
+function renderChips(){
+  var todayIso = isoOf(new Date());
+  var wrap = document.getElementById("chips");
+  var h = "";
+  PRAYERS.forEach(function(p){
+    var iso=p[2], n=doneCount(iso), tot=itemsFor(iso).length;
+    var cls="chip";
+    if(n>0) cls += (n>=tot? " full":" part");
+    if(iso===sel) cls += " sel";
+    if(iso===todayIso) cls += " today";
+    h += '<button class="'+cls+'" data-iso="'+iso+'"><span>'+p[0]+'</span><i class="dot"></i></button>';
+  });
+  wrap.innerHTML = h;
+}
+
+function renderDay(){
+  var p = byIso[sel];
+  var items = itemsFor(sel);
+  var t = ticks(sel);
+  var n = 0; items.forEach(function(it){ if(t[it.id]) n++; });
+  var tot = items.length;
+
+  document.getElementById("pctNum").textContent = n;
+  document.getElementById("pctOf").textContent = "من " + tot;
+  var ring = document.getElementById("ring");
+  ring.setAttribute("stroke-dashoffset", String(RING_LEN*(1 - (tot? n/tot : 0))));
+
+  var isToday = sel === isoOf(new Date());
+  var heroDay = p ? ("يوم "+p[0]+" من رمضان" + (p[0]>=21? " · العشر الأواخر":"")) : "—";
+  document.getElementById("heroDay").textContent = heroDay;
+  document.getElementById("heroDate").textContent = p ? (p[3]+" "+p[1]) : "";
+
+  /* البند الجاي */
+  var nextEl = document.getElementById("heroNext");
+  var now = new Date();
+  var nowMin = now.getHours()*60+now.getMinutes();
+  var next = null;
+  if(isToday){
+    for(var i=0;i<items.length;i++){ if(!t[items[i].id] && items[i].min >= nowMin){ next=items[i]; break; } }
+  }
+  if(!isToday){
+    nextEl.className = "hero-next";
+    nextEl.textContent = "معاينة يوم " + (p? p[0] : "") + " — " + (p? p[3]+" "+p[1] : "");
+  } else if(n===tot){
+    nextEl.className = "hero-next done";
+    nextEl.textContent = "خلصت يومك كله — تقبّل الله";
+  } else if(next){
+    var diff = next.min - nowMin;
+    nextEl.className = "hero-next";
+    nextEl.textContent = (diff<=0 ? "دلوقتي: " : "بعد " + fmtDur(diff) + ": ") + next.title;
+  } else {
+    nextEl.className = "hero-next";
+    nextEl.textContent = "فاضل " + (tot-n) + " بند من غير علامة";
+  }
+
+  /* بانر */
+  var bw = document.getElementById("bannerWrap");
+  var today = isoOf(new Date());
+  var start = PRAYERS[0][2], end = PRAYERS[29][2];
+  if(today < start){
+    var d1 = parseISO(today), d2 = parseISO(start);
+    var days = Math.round((d2-d1)/86400000);
+    bw.innerHTML = '<div class="banner">فاضل '+days+' يوم على رمضان (متوقع ٨ فبراير ٢٠٢٧). الجدول تحت لسه يوم ١ — تقدر تتنقل بين الأيام من الشرائط.</div>';
+  } else if(today > end){
+    bw.innerHTML = '<div class="banner">رمضان ١٤٤٨ خلص — الأيام محفوظة عندك تقدر ترجع لها في أي وقت.</div>';
+  } else if(p && p[0]>=21){
+    bw.innerHTML = '<div class="banner teal">العشر الأواخر: قلل المذاكرة لـ ٤٥ دقيقة وزوّد القرآن والقيام.</div>';
+  } else {
+    bw.innerHTML = "";
+  }
+
+  /* القائمة */
+  var list = document.getElementById("items");
+  var h = "";
+  items.forEach(function(it){
+    var done = !!t[it.id];
+    var isNow = isToday && !done && nowMin>=it.min && nowMin < it.min+it.dur;
+    h += '<div class="item'+(done?" done":"")+(isNow?" now":"")+'" data-id="'+it.id+'">'
+       +   '<div class="time"><b>'+fmtTime(it.min)+'</b><small>'+fmtDur(it.dur)+'</small></div>'
+       +   '<div class="body"><div class="title"><i class="cat" style="background:'+CATS[it.cat].color+'"></i>'+it.title+'</div>'
+       +   (it.detail? '<div class="detail">'+it.detail+'</div>':'')
+       +   '</div>'
+       +   '<div class="check"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg></div>'
+       + '</div>';
+  });
+  list.innerHTML = h;
+  renderChips();
+}
+
+function renderPrayerTable(){
+  var todayIso = isoOf(new Date());
+  var h="";
+  PRAYERS.forEach(function(p){
+    var cls = ["pday"];
+    if(p[0]>=21) cls.push("last10");
+    if(p[2]===todayIso) cls.push("today-row");
+    h += '<div class="'+cls.join(" ")+'" data-iso="'+p[2]+'">'
+      +   '<div class="phead"><span class="pnum">'+p[0]+'</span><span class="pdate">'+p[3]+' '+p[1]+'</span>'
+      +   (p[0]>=21? '<span class="ptag">العشر الأواخر</span>':'')+'</div>'
+      +   '<div class="ptimes">'
+      +     '<div><span>الفجر</span><b>'+p[4]+'</b></div>'
+      +     '<div><span>الشروق</span><b>'+p[5]+'</b></div>'
+      +     '<div><span>الظهر</span><b>'+p[6]+'</b></div>'
+      +     '<div><span>العصر</span><b>'+p[7]+'</b></div>'
+      +     '<div class="mg"><span>المغرب</span><b>'+p[8]+'</b></div>'
+      +     '<div><span>العشاء</span><b>'+p[9]+'</b></div>'
+      +   '</div></div>';
+  });
+  document.getElementById("prayerRows").innerHTML = h;
+}
+
+function switchView(v){
+  view = v;
+  ["day","prayer","notes"].forEach(function(k){
+    document.getElementById("view-"+k).classList.toggle("hidden", k!==v);
+  });
+  document.querySelectorAll("nav.tabs button").forEach(function(b){
+    b.classList.toggle("on", b.getAttribute("data-view")===v);
+  });
+  window.scrollTo(0,0);
+}
+
+/* ---------- الأحداث ---------- */
+document.getElementById("items").addEventListener("click", function(e){
+  var row = e.target.closest(".item"); if(!row) return;
+  var id = row.getAttribute("data-id");
+  var t = ticks(sel);
+  if(t[id]) delete t[id]; else t[id]=1;
+  save(); renderDay();
+});
+
+document.getElementById("chips").addEventListener("click", function(e){
+  var b = e.target.closest(".chip"); if(!b) return;
+  sel = b.getAttribute("data-iso");
+  renderDay();
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+
+document.getElementById("prayerRows").addEventListener("click", function(e){
+  var card = e.target.closest(".pday"); if(!card) return;
+  sel = card.getAttribute("data-iso");
+  renderDay(); switchView("day");
+});
+
+document.querySelectorAll("nav.tabs button").forEach(function(b){
+  b.addEventListener("click", function(){ switchView(b.getAttribute("data-view")); });
+});
+
+document.getElementById("btnReset").addEventListener("click", function(){
+  var pn = byIso[sel] ? ("يوم " + byIso[sel][0]) : "ده";
+  if(!confirm("تصفير علامات " + pn + "؟")) return;
+  store.days[sel] = {};
+  save(); renderDay();
+});
+
+document.getElementById("btnBackup").addEventListener("click", function(){
+  var txt = JSON.stringify(store);
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(function(){ alert("اتنسخت النسخة الاحتياطية. الصقها في أي مكان آمن."); },
+      function(){ prompt("انسخ النص ده واحفظه:", txt); });
+  } else { prompt("انسخ النص ده واحفظه:", txt); }
+});
+
+document.getElementById("btnRestore").addEventListener("click", function(){
+  var txt = prompt("الصق النسخة الاحتياطية هنا:");
+  if(!txt) return;
+  try{
+    var o = JSON.parse(txt);
+    if(!o || !o.days) throw new Error("bad");
+    store = {days: o.days};
+    save(); renderDay();
+    alert("اتسترجع التقدم.");
+  }catch(err){ alert("النص مش صالح."); }
+});
+
+/* ---------- تشغيل ---------- */
+load();
+renderDay();
+renderPrayerTable();
+switchView("day");
+setInterval(function(){ if(view==="day") renderDay(); }, 60000);
+</script>
+</body>
+</html>
