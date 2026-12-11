@@ -101,6 +101,12 @@ main{padding:14px 14px 8px;max-width:560px;margin:0 auto}
 .pday.today-row .pnum{background:var(--teal);color:#fff}
 .legend{margin:10px 2px 0;font-size:11.5px;color:var(--ink-2);display:flex;gap:12px;flex-wrap:wrap}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:4px;vertical-align:-1px}
+/* اختيار المكان */
+.placepick{display:flex;gap:8px;margin:0 2px 12px}
+.placepick .pk{flex:1;font-family:inherit;font-size:13px;font-weight:700;line-height:1.25;padding:10px 6px;border-radius:12px;
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);cursor:pointer;text-align:center}
+.placepick .pk.on{background:var(--teal);border-color:var(--teal);color:#fff;box-shadow:0 1px 3px rgba(15,118,110,.28)}
+.placepick .pk small{display:block;font-size:10px;font-weight:600;opacity:.72;margin-top:2px}
 /* notes */
 .note{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:9px}
 .note h3{margin:0 0 4px;font-size:14px;color:var(--teal-2)}
@@ -134,6 +140,7 @@ h2.sec{font-size:15px;margin:14px 2px 8px;color:var(--ink)}
   .item.now{background:#132523;border-color:#2b5651}
   .item.done{background:#131c1a}
   .chip{background:var(--card)}
+  .placepick .pk{background:var(--card)}
   .pday{background:var(--card)}
   .pday.last10{background:#14201a;border-color:#24352a}
   .pday.today-row{background:#12312e;border-color:#2b5651}
@@ -155,7 +162,7 @@ h2.sec{font-size:15px;margin:14px 2px 8px;color:var(--ink)}
 <header>
   <div class="moon"></div>
   <h1>برنامج رمضان</h1>
-  <div class="sub">بورسعيد · رمضان ١٤٤٨ · ٨ فبراير – ٩ مارس ٢٠٢٧</div>
+  <div class="sub"><span id="subPlace">مطروح · الساحل الشمالي</span> · رمضان ١٤٤٨ · ٨ فبراير – ٩ مارس ٢٠٢٧</div>
 </header>
 
 <main>
@@ -225,7 +232,11 @@ h2.sec{font-size:15px;margin:14px 2px 8px;color:var(--ink)}
 
   <!-- ===== مواعيد الصلاة ===== -->
   <section id="view-prayer" class="hidden">
-    <h2 class="sec">مواعيد الصلاة والفطار — بورسعيد</h2>
+    <h2 class="sec">مواعيد الصلاة والفطار — <span id="prayerPlace">مطروح · الساحل الشمالي</span></h2>
+    <div class="placepick" id="placePick">
+      <button class="pk on" data-place="matrouh" aria-pressed="true">مطروح · الساحل الشمالي<small>العميد — الافتراضي</small></button>
+      <button class="pk" data-place="portsaid" aria-pressed="false">بورسعيد<small>زي الأول</small></button>
+    </div>
     <div class="pnote">بنظام ٢٤ ساعة · المغرب هو الفطار · دوس على أي يوم يفتح جدوله</div>
     <div id="prayerRows"></div>
     <div class="legend">
@@ -234,7 +245,7 @@ h2.sec{font-size:15px;margin:14px 2px 8px;color:var(--ink)}
     </div>
     <div class="note" style="margin-top:12px">
       <h3>الأوقات محسوبة إزاي</h3>
-      <p>محسوبة لبورسعيد (٣١.٢٧ شمال، ٣٢.٣٠ شرق) بطريقة الهيئة المصرية العامة للمساحة، بتوقيت مصر. الفجر بيقدّم ٢٨ دقيقة والمغرب بيتأخر ٢٢ دقيقة على مدار الشهر.</p>
+      <p id="calcNote">—</p>
     </div>
     <div class="foot">المواعيد من ملف البرنامج الأصلي</div>
   </section>
@@ -282,7 +293,7 @@ h2.sec{font-size:15px;margin:14px 2px 8px;color:var(--ink)}
         <button class="ghost" id="btnReset">تصفير اليوم</button>
       </div>
     </div>
-    <div class="foot">الأوقات والجدول من ملف برنامج رمضان — بورسعيد ١٤٤٨</div>
+    <div class="foot">الأوقات والجدول من ملف برنامج رمضان — رمضان ١٤٤٨</div>
   </section>
 </main>
 
@@ -308,9 +319,54 @@ h2.sec{font-size:15px;margin:14px 2px 8px;color:var(--ink)}
 <script>
 "use strict";
 
-/* ---------- بيانات مواعيد الصلاة (بورسعيد، رمضان ١٤٤٨) ---------- */
+/* ---------- بيانات مواعيد الصلاة — رمضان ١٤٤٨ ---------- */
+/* طريقة الحساب: الهيئة المصرية العامة للمساحة (فجر ١٩.٥° / عشاء ١٧.٥°، العصر شافعي) — بتوقيت مصر */
 /* [رقم رمضان, التاريخ, ISO, اليوم, الفجر, الشروق, الظهر, العصر, المغرب, العشاء] */
-var PRAYERS = [
+var PLACES = {
+  matrouh: {
+    key:"matrouh",
+    name:"مطروح · الساحل الشمالي",
+    lat:30.79, lon:29.20,
+    coordText:"٣٠.٧٩° شمال، ٢٩.٢٠° شرق — منطقة العميد، مركز الحمام",
+    rows:[
+      [1, "8 فبراير", "2027-02-08", "الاثنين", "05:21", "06:50", "12:17", "15:21", "17:45", "19:04"],
+      [2, "9 فبراير", "2027-02-09", "الثلاثاء", "05:21", "06:49", "12:17", "15:22", "17:46", "19:05"],
+      [3, "10 فبراير", "2027-02-10", "الأربعاء", "05:20", "06:49", "12:17", "15:23", "17:47", "19:06"],
+      [4, "11 فبراير", "2027-02-11", "الخميس", "05:19", "06:48", "12:17", "15:23", "17:47", "19:07"],
+      [5, "12 فبراير", "2027-02-12", "الجمعة", "05:19", "06:47", "12:17", "15:24", "17:48", "19:07"],
+      [6, "13 فبراير", "2027-02-13", "السبت", "05:18", "06:46", "12:17", "15:25", "17:49", "19:08"],
+      [7, "14 فبراير", "2027-02-14", "الأحد", "05:17", "06:45", "12:17", "15:25", "17:50", "19:09"],
+      [8, "15 فبراير", "2027-02-15", "الاثنين", "05:16", "06:44", "12:17", "15:26", "17:51", "19:09"],
+      [9, "16 فبراير", "2027-02-16", "الثلاثاء", "05:15", "06:43", "12:17", "15:26", "17:51", "19:10"],
+      [10, "17 فبراير", "2027-02-17", "الأربعاء", "05:15", "06:43", "12:17", "15:27", "17:52", "19:11"],
+      [11, "18 فبراير", "2027-02-18", "الخميس", "05:14", "06:42", "12:17", "15:27", "17:53", "19:12"],
+      [12, "19 فبراير", "2027-02-19", "الجمعة", "05:13", "06:41", "12:17", "15:28", "17:54", "19:12"],
+      [13, "20 فبراير", "2027-02-20", "السبت", "05:12", "06:40", "12:17", "15:28", "17:55", "19:13"],
+      [14, "21 فبراير", "2027-02-21", "الأحد", "05:11", "06:39", "12:17", "15:29", "17:55", "19:14"],
+      [15, "22 فبراير", "2027-02-22", "الاثنين", "05:10", "06:38", "12:17", "15:29", "17:56", "19:14"],
+      [16, "23 فبراير", "2027-02-23", "الثلاثاء", "05:09", "06:37", "12:17", "15:30", "17:57", "19:15"],
+      [17, "24 فبراير", "2027-02-24", "الأربعاء", "05:08", "06:36", "12:16", "15:30", "17:58", "19:16"],
+      [18, "25 فبراير", "2027-02-25", "الخميس", "05:07", "06:35", "12:16", "15:31", "17:58", "19:17"],
+      [19, "26 فبراير", "2027-02-26", "الجمعة", "05:06", "06:33", "12:16", "15:31", "17:59", "19:17"],
+      [20, "27 فبراير", "2027-02-27", "السبت", "05:05", "06:32", "12:16", "15:32", "18:00", "19:18"],
+      [21, "28 فبراير", "2027-02-28", "الأحد", "05:04", "06:31", "12:16", "15:32", "18:01", "19:19"],
+      [22, "1 مارس", "2027-03-01", "الاثنين", "05:03", "06:30", "12:16", "15:32", "18:01", "19:19"],
+      [23, "2 مارس", "2027-03-02", "الثلاثاء", "05:02", "06:29", "12:15", "15:33", "18:02", "19:20"],
+      [24, "3 مارس", "2027-03-03", "الأربعاء", "05:01", "06:28", "12:15", "15:33", "18:03", "19:21"],
+      [25, "4 مارس", "2027-03-04", "الخميس", "05:00", "06:27", "12:15", "15:33", "18:04", "19:21"],
+      [26, "5 مارس", "2027-03-05", "الجمعة", "04:59", "06:26", "12:15", "15:34", "18:04", "19:22"],
+      [27, "6 مارس", "2027-03-06", "السبت", "04:57", "06:24", "12:15", "15:34", "18:05", "19:23"],
+      [28, "7 مارس", "2027-03-07", "الأحد", "04:56", "06:23", "12:14", "15:34", "18:06", "19:23"],
+      [29, "8 مارس", "2027-03-08", "الاثنين", "04:55", "06:22", "12:14", "15:35", "18:06", "19:24"],
+      [30, "9 مارس", "2027-03-09", "الثلاثاء", "04:54", "06:21", "12:14", "15:35", "18:07", "19:25"]
+    ]
+  },
+  portsaid: {
+    key:"portsaid",
+    name:"بورسعيد",
+    lat:31.27, lon:32.30,
+    coordText:"٣١.٢٧° شمال، ٣٢.٣٠° شرق",
+    rows:[
  [1,"8 فبراير","2027-02-08","الاثنين","05:09","06:38","12:05","15:08","17:32","18:52"],
  [2,"9 فبراير","2027-02-09","الثلاثاء","05:09","06:38","12:05","15:09","17:33","18:52"],
  [3,"10 فبراير","2027-02-10","الأربعاء","05:08","06:37","12:05","15:09","17:33","18:53"],
@@ -341,7 +397,13 @@ var PRAYERS = [
  [28,"7 مارس","2027-03-07","الأحد","04:44","06:11","12:02","15:22","17:53","19:11"],
  [29,"8 مارس","2027-03-08","الاثنين","04:43","06:10","12:02","15:22","17:54","19:12"],
  [30,"9 مارس","2027-03-09","الثلاثاء","04:41","06:09","12:01","15:22","17:54","19:13"]
-];
+    ]
+  }
+};
+var PLACE_ORDER = ["matrouh","portsaid"];
+var place = "matrouh";
+var PRAYERS = PLACES[place].rows;
+function placeInfo(k){ return PLACES[k] || PLACES.matrouh; }
 
 var CATS = {
   worship:{label:"عبادة", color:"var(--worship)"},
@@ -422,7 +484,12 @@ function fmtDur(m){
 function pad2(n){ return String(n).padStart(2,"0"); }
 
 var byIso={}, byDay={};
-PRAYERS.forEach(function(p){ byIso[p[2]]=p; byDay[p[0]]=p; });
+function rebuildPrayers(){
+  PRAYERS = placeInfo(place).rows;
+  byIso = {}; byDay = {};
+  PRAYERS.forEach(function(p){ byIso[p[2]]=p; byDay[p[0]]=p; });
+}
+rebuildPrayers();
 
 function itemsFor(iso){
   var p = byIso[iso];
@@ -443,11 +510,37 @@ function load(){
     var raw = localStorage.getItem(KEY);
     if(raw){ var o=JSON.parse(raw); if(o && o.days) store=o; }
   }catch(e){}
+  if(store.place && PLACES[store.place]) place = store.place;
 }
 function save(){
   try{ localStorage.setItem(KEY, JSON.stringify(store)); }
   catch(e){ /* التخزين مقفول */ }
 }
+/* ---------- المكان ---------- */
+function renderPlaceUI(){
+  var info = placeInfo(place);
+  document.getElementById("subPlace").textContent = info.name;
+  document.getElementById("prayerPlace").textContent = info.name;
+  Array.prototype.forEach.call(document.querySelectorAll("#placePick .pk"), function(b){
+    var on = b.getAttribute("data-place") === place;
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  document.getElementById("calcNote").textContent =
+    "محسوبة لـ" + info.name + " (" + info.coordText + ") بطريقة الهيئة المصرية العامة للمساحة، بتوقيت مصر: الفجر ١٩.٥° والعشاء ١٧.٥° والعصر شافعي — نفس طريقة المصدر اللي البرنامج اتعمل بيه. غيّر المكان من فوق، وجدول اليوم والختمة والمواعيد كلها بتتحرك معاه.";
+}
+function setPlace(k){
+  if(!PLACES[k]) return;
+  place = k;
+  rebuildPrayers();
+  store.place = k;
+  save();
+  renderPlaceUI();
+  renderDay();
+  renderKhatma();
+  renderPrayerTable();
+}
+
 function ticks(iso){
   if(!store.days[iso]) store.days[iso]={};
   return store.days[iso];
@@ -711,6 +804,12 @@ function switchView(v){
 }
 
 /* ---------- الأحداث ---------- */
+document.getElementById("placePick").addEventListener("click", function(e){
+  var b = e.target.closest(".pk"); if(!b) return;
+  setPlace(b.getAttribute("data-place"));
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+
 document.getElementById("items").addEventListener("click", function(e){
   var row = e.target.closest(".item"); if(!row) return;
   var id = row.getAttribute("data-id");
@@ -774,7 +873,7 @@ document.getElementById("btnRestore").addEventListener("click", function(){
   try{
     var o = JSON.parse(txt);
     if(!o || !o.days) throw new Error("bad");
-    store = {days: o.days};
+    store = {days: o.days, place: store.place};
     save(); renderDay(); renderKhatma();
     alert("اتسترجع التقدم.");
   }catch(err){ alert("النص مش صالح."); }
@@ -782,6 +881,8 @@ document.getElementById("btnRestore").addEventListener("click", function(){
 
 /* ---------- تشغيل ---------- */
 load();
+rebuildPrayers();
+renderPlaceUI();
 renderDay();
 renderKhatma();
 renderPrayerTable();
