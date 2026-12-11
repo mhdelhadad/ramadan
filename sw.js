@@ -1,5 +1,5 @@
 /* Service worker — برنامج رمضان: offline support */
-const VERSION = 'v1-20261211';
+const VERSION = 'v2-20261211';
 const CACHE = 'ramadan-' + VERSION;
 const ASSETS = [
   './',
